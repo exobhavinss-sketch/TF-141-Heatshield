@@ -1,0 +1,1567 @@
+
+\documentclass[12pt,a4paper]{report}
+
+% ------------------------------------------------
+% PACKAGES
+% ------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+
+% ------------------------------------------------
+% DOCUMENT FORMATTING
+% ------------------------------------------------
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.25}
+
+\definecolor{navy}{RGB}{20,45,75}
+\definecolor{lightblue}{RGB}{235,242,250}
+\definecolor{codegray}{RGB}{245,245,245}
+\definecolor{codegreen}{RGB}{25,110,65}
+\definecolor{codeblue}{RGB}{35,75,160}
+\definecolor{codered}{RGB}{160,45,45}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    citecolor=codegreen,
+    urlcolor=codeblue,
+    pdftitle={HeatShield - Exploratory Data Analysis Project Report},
+    pdfauthor={Team TF-141}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small HeatShield -- EDA Project}
+\fancyhead[R]{\small Team TF-141}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+\titleformat{\chapter}
+{\normalfont\huge\bfseries\color{navy}}
+{\thechapter.}{12pt}{}
+
+\titleformat{\section}
+{\normalfont\Large\bfseries\color{navy}}
+{\thesection}{10pt}{}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries}
+{\thesubsection}{10pt}{}
+
+% ------------------------------------------------
+% PYTHON CODE LISTING STYLE
+% ------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codegray},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codeblue}\bfseries,
+    commentstyle=\color{codegreen},
+    stringstyle=\color{codered},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{black!20},
+    tabsize=4,
+    captionpos=b
+}
+\lstset{style=pythonstyle}
+
+% ------------------------------------------------
+% CUSTOM COMMANDS
+% ------------------------------------------------
+
+% Add a chart later by placing its image in the figures folder.
+% If the image is not available, a placeholder will be shown.
+\newcommand{\reportfigure}[4]{
+\begin{figure}[H]
+    \centering
+    \IfFileExists{figures/#1}{
+        \includegraphics[width=0.88\textwidth,height=7cm,keepaspectratio]{figures/#1}
+    }{
+        \fbox{
+        \parbox[c][4.5cm][c]{0.82\textwidth}{
+            \centering
+            \textbf{Figure placeholder}\\[6pt]
+            Add the file: \texttt{figures/#1}\\[6pt]
+            #2
+        }}
+    }
+    \caption{#3}
+    \label{#4}
+\end{figure}
+}
+
+\newcommand{\importantnote}[1]{
+\begin{quote}
+\colorbox{lightblue}{
+\parbox{0.92\textwidth}{
+#1
+}}
+\end{quote}
+}
+
+% ------------------------------------------------
+% DOCUMENT START
+% ------------------------------------------------
+\begin{document}
+
+% =================================================
+% TITLE PAGE
+% =================================================
+
+\begin{titlepage}
+\begin{center}
+
+\vspace*{0.5cm}
+
+{\Large\bfseries MIT VISHWAPRAYAG UNIVERSITY}\\[0.2cm]
+{\large Solapur, Maharashtra, India}
+
+\vspace{1.2cm}
+
+% Optional university logo:
+% Save the logo as figures/university_logo.png
+\IfFileExists{figures/university_logo.png}{
+    \includegraphics[width=3cm]{figures/university_logo.png}
+}{
+    \vspace{0.5cm}
+}
+
+\vspace{0.7cm}
+
+{\Huge\bfseries\color{navy} HEATSHIELD}\\[0.4cm]
+
+{\Large\bfseries Urban Heat Exposure Analysis and}\\[0.15cm]
+{\Large\bfseries Cooling Intelligence Platform}
+
+\vspace{0.7cm}
+
+\rule{\textwidth}{1.2pt}
+
+\vspace{0.5cm}
+
+{\Large\bfseries EXPLORATORY DATA ANALYSIS}\\[0.2cm]
+{\large Project Report}
+
+\vspace{0.5cm}
+
+\rule{\textwidth}{1.2pt}
+
+\vspace{0.8cm}
+
+\textbf{\large Submitted by}\\[0.3cm]
+
+\begin{tabularx}{0.9\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Team Member} & \textbf{PRN} & \textbf{Project Responsibility}\\
+\hline
+Furqan Bagwan & SCFU425004 & Frontend Development\\
+\hline
+Aman Shaikh & SCFU425013 & EDA and Data Visualization\\
+\hline
+Bhavin Shankur & SCFU425014 & Backend and Database Management\\
+\hline
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\textbf{Team Name: TF-141}\\[0.25cm]
+\textbf{Course:} Exploratory Data Analysis (EDADV)\\[0.25cm]
+\textbf{Study Area:} Solapur, Maharashtra, India\\[0.25cm]
+\textbf{Academic Year:} 2026--2027
+
+\vfill
+
+\begin{minipage}{0.9\textwidth}
+\centering
+\textit{
+``Understanding the data behind our environment is the first step
+towards building smarter and cooler cities.''
+}
+\end{minipage}
+
+\vspace{0.8cm}
+
+{\large\bfseries Department of Artificial Intelligence and Machine Learning}
+
+\end{center}
+\end{titlepage}
+
+% =================================================
+% DECLARATION
+% =================================================
+
+\pagenumbering{roman}
+
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+
+We, the members of Team TF-141, declare that this project report titled
+\textbf{``HeatShield -- Urban Heat Exposure Analysis and Cooling
+Intelligence Platform''} has been prepared as part of our academic
+work for the Exploratory Data Analysis course.
+
+The analysis presented in this report is based on the dataset and
+computational procedures used in the project. The dataset is a
+synthetic academic simulation and must not be interpreted as actual
+field measurements, government records, or observations collected
+from physical sensors.
+
+We have made an effort to explain the data exploration, preprocessing,
+visualization methods, and findings in a clear and understandable
+manner.
+
+\vspace{1.5cm}
+
+\begin{tabularx}{\textwidth}{X X}
+\textbf{Furqan Bagwan} & \textbf{Aman Shaikh}\\
+PRN: SCFU425004 & PRN: SCFU425013\\[1.5cm]
+\textbf{Bhavin Shankur} & \\
+PRN: SCFU425014 & \\
+\end{tabularx}
+
+\clearpage
+
+% =================================================
+% ABSTRACT
+% =================================================
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Urban heat is an important environmental concern because the
+temperature of different urban areas can vary depending on land
+cover, vegetation, buildings, roads, and other surface characteristics.
+
+The project \textbf{HeatShield} focuses on exploring urban heat-related
+data for Solapur, Maharashtra. The purpose of the Exploratory Data
+Analysis (EDA) component is to understand the structure of the dataset,
+identify patterns, examine relationships between environmental
+variables, and communicate the results through statistical analysis
+and visualizations.
+
+The project uses a synthetic academic dataset containing 150,000
+records and 57 attributes. The dataset represents 100 monitoring
+locations over 1,500 dates between 2021 and 2025. Python libraries
+such as NumPy, Pandas, Matplotlib, and Seaborn are used for data
+inspection, preprocessing, statistical analysis, and visualization.
+
+The analysis examines variables such as air temperature, land surface
+temperature (LST), vegetation index (NDVI), built-up index (NDBI),
+and urban heat island intensity. The observed relationships help
+illustrate how vegetation and built-up surfaces may be associated
+with surface temperature in the simulated study environment.
+
+This report documents the EDA workflow, the methods used, the
+visualizations produced, and the major findings. Since the dataset
+is synthetic, the results are intended for academic analysis and
+demonstration rather than direct real-world environmental decisions.
+
+\clearpage
+
+% =================================================
+% TABLE OF CONTENTS
+% =================================================
+
+\tableofcontents
+\clearpage
+
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+
+\pagenumbering{arabic}
+
+% =================================================
+% CHAPTER 1: INTRODUCTION
+% =================================================
+
+\chapter{Introduction}
+
+\section{Project Overview}
+
+Urban areas contain buildings, roads, concrete surfaces, vegetation,
+water bodies, and other land-cover types. These surfaces absorb,
+reflect, and release heat differently. As a result, temperatures
+may vary between different parts of a city.
+
+The urban heat island (UHI) effect describes a situation in which
+urban areas experience higher temperatures than their surrounding
+less-developed areas. Understanding the relationship between
+urban land cover and temperature can help researchers study
+environmental patterns.
+
+HeatShield is an academic project designed to explore urban heat
+exposure patterns in Solapur, Maharashtra. It combines data analysis,
+database management, and full-stack development to demonstrate
+how environmental information can be organised and presented.
+
+The EDA component focuses on understanding the dataset before it
+is used for further analysis and application development.
+
+\section{Purpose of the EDA}
+
+Exploratory Data Analysis is the process of examining a dataset
+using statistical methods and visual tools. It helps identify
+patterns, unusual values, relationships, and possible data-quality
+issues.
+
+In HeatShield, EDA is used to:
+
+\begin{itemize}
+    \item Understand the structure and size of the dataset.
+    \item Examine environmental variables and their distributions.
+    \item Check missing values and duplicate records.
+    \item Prepare the data for further analysis.
+    \item Explore relationships between vegetation, built-up areas,
+    and surface temperature.
+    \item Present findings through graphs and charts.
+\end{itemize}
+
+\section{Problem Statement}
+
+Different urban surfaces may experience different levels of heat.
+Without analysing the available data, it can be difficult to
+understand how environmental characteristics are related to
+temperature variations.
+
+The project addresses the following question:
+
+\begin{quote}
+How can exploratory data analysis be used to identify patterns
+and relationships between urban land characteristics and
+temperature-related variables in the simulated Solapur study area?
+\end{quote}
+
+\section{Study Area}
+
+The project uses Solapur, Maharashtra, India, as its simulated
+study area. The dataset represents different urban locations and
+land-use characteristics for academic analysis.
+
+\importantnote{
+The study area provides the geographical context for the project.
+However, the dataset is synthetic. Its values should not be
+interpreted as verified measurements from actual locations in
+Solapur.
+}
+
+% =================================================
+% CHAPTER 2: OBJECTIVES
+% =================================================
+
+\chapter{Objectives}
+
+\section{Primary Objective}
+
+The primary objective is to perform exploratory data analysis on
+the HeatShield dataset to understand temperature patterns and
+examine relationships between environmental and land-cover
+variables.
+
+\section{Specific Objectives}
+
+\begin{enumerate}
+    \item Inspect the dataset and understand its rows, columns,
+    data types, and structure.
+    \item Calculate descriptive statistics such as mean, median,
+    minimum, maximum, and standard deviation.
+    \item Identify missing values, duplicate records, and
+    inconsistent data.
+    \item Clean and preprocess the dataset for analysis.
+    \item Use NumPy and Pandas for numerical operations and
+    data manipulation.
+    \item Explore the distributions of temperature and
+    environmental variables.
+    \item Examine relationships between NDVI, NDBI, LST,
+    and UHI intensity.
+    \item Create meaningful visualizations to communicate
+    the analysis results.
+    \item Summarise the important patterns and findings.
+\end{enumerate}
+
+\section{Expected Outcome}
+
+The expected outcome is a structured understanding of the dataset,
+its quality, its statistical characteristics, and the relationships
+between selected environmental variables.
+
+The EDA results will also provide a foundation for the database
+and application components of the HeatShield project.
+
+% =================================================
+% CHAPTER 3: DATASET DESCRIPTION
+% =================================================
+
+\chapter{Dataset Description}
+
+\section{Dataset Overview}
+
+The HeatShield project uses a synthetic dataset named
+\texttt{Heat Shield Master Dataset.csv}.
+
+The dataset is designed to represent environmental observations
+for multiple simulated urban monitoring locations across a
+five-year period.
+
+\begin{table}[H]
+\centering
+\caption{Dataset Overview}
+\begin{tabularx}{0.9\textwidth}{|l|X|}
+\hline
+\textbf{Property} & \textbf{Description}\\
+\hline
+Dataset Name & Heat Shield Master Dataset.csv\\
+\hline
+Number of Records & 150,000\\
+\hline
+Number of Features & 57\\
+\hline
+Monitoring Locations & 100\\
+\hline
+Number of Dates & 1,500\\
+\hline
+Time Period & 2021--2025\\
+\hline
+Study Area & Solapur, Maharashtra, India\\
+\hline
+Dataset Type & Synthetic academic simulation\\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Dataset Source}
+
+The dataset was prepared for the HeatShield academic project.
+It represents simulated environmental and land-cover information.
+
+It is not a collection of verified measurements from government
+departments, satellites, or physical monitoring sensors.
+
+\section{Important Attributes}
+
+The dataset contains 57 attributes. The following table describes
+important variables used in the EDA.
+
+\begin{longtable}{|p{3.5cm}|p{3cm}|p{7cm}|}
+\caption{Important Dataset Attributes}\\
+\hline
+\textbf{Attribute} & \textbf{Type} & \textbf{Description}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Attribute} & \textbf{Type} & \textbf{Description}\\
+\hline
+\endhead
+
+Location ID & Identifier & Unique identifier for a monitoring location.\\
+\hline
+Date & Date/Time & Date associated with the simulated observation.\\
+\hline
+Air Temperature & Numeric & Simulated air temperature in degrees Celsius.\\
+\hline
+LST & Numeric & Land Surface Temperature in degrees Celsius.\\
+\hline
+NDVI & Numeric & Normalized Difference Vegetation Index, representing vegetation characteristics.\\
+\hline
+NDBI & Numeric & Normalized Difference Built-up Index, representing built-up surface characteristics.\\
+\hline
+UHI Intensity & Numeric & Simulated urban heat island intensity.\\
+\hline
+Land Cover & Categorical & Represents the land-cover category of a location.\\
+\hline
+Is Synthetic & Boolean & Indicates whether the record belongs to the synthetic dataset.\\
+\hline
+Data Source Type & Categorical & Describes the source classification of the record.\\
+\hline
+\end{longtable}
+
+\textit{Note: The table lists selected variables relevant to the
+analysis. The complete dataset contains 57 attributes.}
+
+\section{Types of Data}
+
+The dataset contains different types of information:
+
+\begin{itemize}
+    \item \textbf{Numerical data:} Temperature, surface indices,
+    and other measured or simulated numerical values.
+    \item \textbf{Categorical data:} Land-cover types and
+    classification fields.
+    \item \textbf{Date and time data:} Observation dates.
+    \item \textbf{Identifier data:} Location and record identifiers.
+    \item \textbf{Boolean data:} Fields such as the synthetic-data flag.
+\end{itemize}
+
+% =================================================
+% CHAPTER 4: EDA METHODOLOGY
+% =================================================
+
+\chapter{Exploratory Data Analysis}
+
+\section{Overview of the EDA Process}
+
+The EDA process was organised into a sequence of steps. Each step
+was performed to understand the dataset and prepare it for
+meaningful analysis.
+
+\begin{enumerate}
+    \item Importing the required Python libraries.
+    \item Loading the CSV dataset.
+    \item Inspecting the dataset structure.
+    \item Checking data types and statistical summaries.
+    \item Identifying missing values and duplicate records.
+    \item Cleaning and preprocessing the data.
+    \item Performing feature engineering where applicable.
+    \item Conducting numerical and statistical analysis.
+    \item Creating visualizations.
+    \item Interpreting the results.
+\end{enumerate}
+
+\section{Tools and Libraries Used}
+
+\begin{table}[H]
+\centering
+\caption{Python Libraries Used in the Project}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Library} & \textbf{Purpose}\\
+\hline
+Python & Main programming language used for the analysis.\\
+\hline
+Pandas & Loading, inspecting, cleaning, filtering, and transforming data.\\
+\hline
+NumPy & Numerical calculations and array operations.\\
+\hline
+Matplotlib & Creating graphs and statistical visualizations.\\
+\hline
+Seaborn & Creating statistical plots and correlation heatmaps.\\
+\hline
+Jupyter Notebook & Running and documenting the analysis interactively.\\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Importing Libraries}
+
+The first step is to import the libraries required for data analysis.
+
+\begin{lstlisting}[caption={Importing Python Libraries}]
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Display settings
+pd.set_option("display.max_columns", None)
+pd.set_option("display.width", 120)
+
+sns.set_theme(style="whitegrid")
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+Pandas is used to work with tabular data, while NumPy supports
+numerical calculations. Matplotlib and Seaborn are used to create
+graphs and visual representations of the dataset.
+
+\section{Loading the Dataset}
+
+The dataset is loaded using the Pandas \texttt{read\_csv()} function.
+
+\begin{lstlisting}[caption={Loading the CSV Dataset}]
+df = pd.read_csv("Heat Shield Master Dataset.csv")
+
+# Display first five records
+print(df.head())
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+The \texttt{read\_csv()} function reads the CSV file and stores
+its contents in a Pandas DataFrame. The \texttt{head()} function
+displays the first five records to provide an initial understanding
+of the dataset.
+
+\section{Basic Data Exploration}
+
+Basic exploration helps us understand the structure and dimensions
+of the dataset.
+
+\begin{lstlisting}[caption={Inspecting Dataset Structure}]
+# Number of rows and columns
+print("Dataset Shape:", df.shape)
+
+# Column names
+print("Columns:", df.columns.tolist())
+
+# Data types and non-null counts
+df.info()
+
+# First five records
+print(df.head())
+
+# Last five records
+print(df.tail())
+
+# Random sample
+print(df.sample(5))
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+The dataset contains 150,000 records and 57 attributes. The
+\texttt{info()} function helps identify the data types and
+non-null counts of each column.
+
+This step is important because it helps identify columns that
+may require conversion or further preprocessing.
+
+\section{Descriptive Statistical Analysis}
+
+Descriptive statistics provide a summary of numerical data.
+Important statistical measures include:
+
+\begin{itemize}
+    \item Mean: Average value of a variable.
+    \item Median: Middle value after sorting the data.
+    \item Standard deviation: Measures the spread of values.
+    \item Minimum: Smallest value.
+    \item Maximum: Largest value.
+    \item Quartiles: Divide the data into four equal parts.
+\end{itemize}
+
+\begin{lstlisting}[caption={Generating Descriptive Statistics}]
+# Summary of numerical columns
+print(df.describe())
+
+# Median of numerical columns
+print(df.median(numeric_only=True))
+
+# Standard deviation
+print(df.std(numeric_only=True))
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+The \texttt{describe()} function provides the count, mean, standard
+deviation, minimum, quartiles, and maximum for numerical columns.
+These measures help identify the range and distribution of
+environmental variables.
+
+\section{Analysis Using NumPy}
+
+NumPy is used for numerical operations and statistical calculations.
+
+\begin{lstlisting}[caption={NumPy Statistical Calculations}]
+temperature = df["air_temperature"].dropna().to_numpy()
+
+mean_temp = np.mean(temperature)
+median_temp = np.median(temperature)
+minimum_temp = np.min(temperature)
+maximum_temp = np.max(temperature)
+std_temp = np.std(temperature)
+
+print("Mean:", mean_temp)
+print("Median:", median_temp)
+print("Minimum:", minimum_temp)
+print("Maximum:", maximum_temp)
+print("Standard Deviation:", std_temp)
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+The selected temperature column is converted into a NumPy array.
+NumPy functions are then used to calculate statistical values.
+This provides an additional way to perform numerical analysis.
+
+\textit{The column name in this example must match the exact name
+used in the CSV file.}
+
+% =================================================
+% CHAPTER 5: DATA CLEANING
+% =================================================
+
+\chapter{Data Cleaning and Preprocessing}
+
+\section{Importance of Data Cleaning}
+
+Data cleaning is an important step in data analysis. Raw data may
+contain missing values, duplicate records, incorrect data types,
+or inconsistent values.
+
+Cleaning helps improve the quality and reliability of the analysis.
+
+\section{Checking Missing Values}
+
+Missing values are identified using the Pandas
+\texttt{isnull()} and \texttt{sum()} functions.
+
+\begin{lstlisting}[caption={Checking Missing Values}]
+# Missing values in each column
+missing_values = df.isnull().sum()
+
+print(missing_values)
+
+# Total missing cells
+print("Total Missing Values:",
+      df.isnull().sum().sum())
+\end{lstlisting}
+
+\textbf{Project observation:}
+
+The dataset validation records indicate zero missing cells
+in the prepared master dataset.
+
+Therefore, no missing-value imputation was required for the
+validated version of the dataset.
+
+\section{Checking Duplicate Records}
+
+Duplicate records can affect statistical results if they are
+included more than once.
+
+\begin{lstlisting}[caption={Checking Duplicate Records}]
+# Count duplicate rows
+print("Duplicate Rows:", df.duplicated().sum())
+
+# Remove duplicate rows if present
+df = df.drop_duplicates()
+\end{lstlisting}
+
+\textbf{Project observation:}
+
+The dataset validation records indicate that no duplicate
+keys were identified in the prepared dataset.
+
+The duplicate check is still included in the workflow to
+ensure that the dataset is verified before analysis.
+
+\section{Checking Data Types}
+
+Data types are checked to ensure that each column is stored
+in an appropriate format.
+
+\begin{lstlisting}[caption={Checking and Converting Data Types}]
+print(df.dtypes)
+
+# Example date conversion
+df["date"] = pd.to_datetime(
+    df["date"],
+    errors="coerce"
+)
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+Date columns should be stored in a datetime format so that
+time-based filtering and analysis can be performed correctly.
+
+The example assumes that the dataset contains a column named
+\texttt{date}; adjust the name if the CSV uses a different heading.
+
+\section{Handling Invalid Values}
+
+Numerical values should be checked for unexpected or invalid
+entries.
+
+\begin{lstlisting}[caption={Checking Numerical Values}]
+numeric_columns = df.select_dtypes(
+    include=np.number
+).columns
+
+print(df[numeric_columns].describe())
+
+# Check infinite values
+print(np.isinf(
+    df[numeric_columns].to_numpy()
+).sum())
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+This step helps identify unusual numerical values and infinite
+entries. Any value that appears unusual should be checked against
+the dataset definition before it is changed or removed.
+
+\section{Preprocessing Summary}
+
+The preprocessing workflow includes:
+
+\begin{enumerate}
+    \item Loading the dataset.
+    \item Inspecting its structure and data types.
+    \item Checking missing values.
+    \item Checking duplicate records.
+    \item Converting date columns where required.
+    \item Inspecting numerical ranges.
+    \item Preparing the cleaned data for analysis.
+\end{enumerate}
+
+No unnecessary values should be removed simply because they
+appear unusually high or low. Any cleaning decision should be
+based on the meaning of the attribute and the dataset rules.
+
+% =================================================
+% CHAPTER 6: FEATURE ENGINEERING
+% =================================================
+
+\chapter{Feature Engineering and Transformation}
+
+\section{Introduction}
+
+Feature engineering is the process of creating or transforming
+variables to make analysis more useful.
+
+In HeatShield, date and environmental attributes can be used
+to create additional analytical variables.
+
+\section{Extracting Month and Year}
+
+The date column can be used to extract the month and year.
+This allows the data to be grouped by time.
+
+\begin{lstlisting}[caption={Extracting Date Features}]
+df["date"] = pd.to_datetime(df["date"])
+
+df["year"] = df["date"].dt.year
+df["month"] = df["date"].dt.month
+df["month_name"] = df["date"].dt.month_name()
+
+print(df[["date", "year", "month",
+          "month_name"]].head())
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+The new columns make it easier to compare observations across
+different months and years. For example, temperature values
+can be grouped by month to examine seasonal patterns.
+
+\section{Creating Temperature Categories}
+
+Temperature values can be grouped into categories for
+descriptive analysis.
+
+\begin{lstlisting}[caption={Creating Temperature Categories}]
+df["temperature_category"] = pd.cut(
+    df["air_temperature"],
+    bins=[-np.inf, 25, 35, 40, np.inf],
+    labels=[
+        "Below 25",
+        "25 to 35",
+        "35 to 40",
+        "Above 40"
+    ]
+)
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+This transformation converts continuous temperature values
+into categories. It can help compare the frequency of records
+within different temperature ranges.
+
+The category boundaries are analytical choices for this report,
+not official heat-health warning thresholds.
+
+\section{Grouping and Aggregation}
+
+Grouping helps summarise data by month, location, or land-cover
+category.
+
+\begin{lstlisting}[caption={Monthly Temperature Summary}]
+monthly_summary = df.groupby(
+    "month_name",
+    observed=False
+)["air_temperature"].mean()
+
+print(monthly_summary)
+\end{lstlisting}
+
+\textbf{Explanation:}
+
+The group-by operation calculates the average air temperature
+for each month. This can help identify differences in the
+simulated monthly temperature patterns.
+
+% =================================================
+% CHAPTER 7: DATA VISUALIZATION
+% =================================================
+
+\chapter{Data Visualization and Interpretation}
+
+\section{Introduction}
+
+Data visualization presents numerical information in a visual
+format. It helps identify patterns, trends, distributions,
+and relationships that may not be easy to understand from
+tables alone.
+
+The following visualizations are relevant to the HeatShield
+analysis. Each figure should be generated from the actual
+project dataset and inserted into the corresponding location.
+
+\section{Temperature Distribution}
+
+A histogram shows how frequently different temperature values
+occur in the dataset.
+
+\begin{lstlisting}[caption={Air Temperature Histogram}]
+plt.figure(figsize=(9, 5))
+
+sns.histplot(
+    data=df,
+    x="air_temperature",
+    bins=30,
+    kde=True
+)
+
+plt.title("Distribution of Air Temperature")
+plt.xlabel("Air Temperature (C)")
+plt.ylabel("Frequency")
+plt.tight_layout()
+plt.savefig("figures/temperature_distribution.png",
+            dpi=300)
+plt.show()
+\end{lstlisting}
+
+\reportfigure{temperature_distribution.png}
+{Insert the air-temperature histogram generated from the dataset.}
+{Distribution of Air Temperature}
+{fig:temperature}
+
+\textbf{Interpretation:}
+
+The histogram displays the frequency distribution of air
+temperature values. It helps identify the most common
+temperature range and whether the distribution is spread
+across a narrow or wide interval.
+
+\section{Box Plot of Temperature}
+
+A box plot provides a visual summary of the distribution,
+including the median, quartiles, and potential outliers.
+
+\begin{lstlisting}[caption={Air Temperature Box Plot}]
+plt.figure(figsize=(8, 5))
+
+sns.boxplot(
+    data=df,
+    y="air_temperature"
+)
+
+plt.title("Box Plot of Air Temperature")
+plt.ylabel("Air Temperature (C)")
+plt.tight_layout()
+plt.savefig("figures/temperature_boxplot.png",
+            dpi=300)
+plt.show()
+\end{lstlisting}
+
+\reportfigure{temperature_boxplot.png}
+{Insert the temperature box plot generated from the dataset.}
+{Box Plot of Air Temperature}
+{fig:boxplot}
+
+\textbf{Interpretation:}
+
+The box plot helps identify the median temperature, the
+spread of the middle 50 percent of observations, and
+potentially unusual values. These values should be examined
+before deciding whether they represent errors or valid
+observations in the simulation.
+
+\section{Monthly Temperature Analysis}
+
+A line chart can be used to examine changes in average
+temperature across months.
+
+\begin{lstlisting}[caption={Monthly Temperature Trend}]
+monthly_temp = df.groupby(
+    "month",
+    observed=False
+)["air_temperature"].mean()
+
+plt.figure(figsize=(10, 5))
+
+plt.plot(
+    monthly_temp.index,
+    monthly_temp.values,
+    marker="o"
+)
+
+plt.title("Average Air Temperature by Month")
+plt.xlabel("Month")
+plt.ylabel("Average Temperature (C)")
+plt.xticks(range(1, 13))
+plt.grid(True)
+plt.tight_layout()
+plt.savefig("figures/monthly_temperature.png",
+            dpi=300)
+plt.show()
+\end{lstlisting}
+
+\reportfigure{monthly_temperature.png}
+{Insert the monthly average temperature line chart.}
+{Average Air Temperature by Month}
+{fig:monthly}
+
+\textbf{Interpretation:}
+
+The line chart helps compare average temperatures across
+months. Higher points indicate months with higher average
+simulated temperatures, while lower points indicate months
+with lower averages.
+
+\section{Land Surface Temperature Distribution}
+
+Land Surface Temperature (LST) represents the temperature
+of the Earth's surface in the simulated dataset.
+
+\begin{lstlisting}[caption={LST Distribution}]
+plt.figure(figsize=(9, 5))
+
+sns.histplot(
+    data=df,
+    x="lst",
+    bins=30,
+    kde=True
+)
+
+plt.title("Distribution of Land Surface Temperature")
+plt.xlabel("LST (C)")
+plt.ylabel("Frequency")
+plt.tight_layout()
+plt.savefig("figures/lst_distribution.png",
+            dpi=300)
+plt.show()
+\end{lstlisting}
+
+\reportfigure{lst_distribution.png}
+{Insert the LST distribution plot.}
+{Distribution of Land Surface Temperature}
+{fig:lst}
+
+\textbf{Interpretation:}
+
+This visualization shows how simulated surface temperature
+values are distributed. Comparing LST with air temperature
+can help examine differences between surface and air
+temperature patterns.
+
+\section{NDVI and LST Relationship}
+
+NDVI is an index used to represent vegetation characteristics.
+A scatter plot can help examine its relationship with
+Land Surface Temperature.
+
+\begin{lstlisting}[caption={NDVI Versus LST}]
+plt.figure(figsize=(8, 5))
+
+sns.scatterplot(
+    data=df,
+    x="ndvi",
+    y="lst",
+    alpha=0.3
+)
+
+plt.title("Relationship Between NDVI and LST")
+plt.xlabel("NDVI")
+plt.ylabel("Land Surface Temperature (C)")
+plt.tight_layout()
+plt.savefig("figures/ndvi_lst.png",
+            dpi=300)
+plt.show()
+\end{lstlisting}
+
+\reportfigure{ndvi_lst.png}
+{Insert the NDVI versus LST scatter plot.}
+{Relationship Between NDVI and Land Surface Temperature}
+{fig:ndvi}
+
+\textbf{Interpretation:}
+
+The analysis recorded a negative correlation of approximately
+$r=-0.307$ between NDVI and LST. This indicates that higher
+NDVI values tend to be associated with lower LST values in
+the simulated dataset.
+
+Correlation does not establish causation. The relationship
+should be interpreted as an association within this dataset.
+
+\section{NDBI and LST Relationship}
+
+NDBI is used to represent built-up surface characteristics.
+The relationship between NDBI and LST is examined using
+a scatter plot.
+
+\begin{lstlisting}[caption={NDBI Versus LST}]
+plt.figure(figsize=(8, 5))
+
+sns.scatterplot(
+    data=df,
+    x="ndbi",
+    y="lst",
+    alpha=0.3
+)
+
+plt.title("Relationship Between NDBI and LST")
+plt.xlabel("NDBI")
+plt.ylabel("Land Surface Temperature (C)")
+plt.tight_layout()
+plt.savefig("figures/ndbi_lst.png",
+            dpi=300)
+plt.show()
+\end{lstlisting}
+
+\reportfigure{ndbi_lst.png}
+{Insert the NDBI versus LST scatter plot.}
+{Relationship Between NDBI and Land Surface Temperature}
+{fig:ndbi}
+
+\textbf{Interpretation:}
+
+The analysis recorded a positive correlation of approximately
+$r=+0.369$ between NDBI and LST. This suggests that higher
+built-up index values tend to be associated with higher
+surface temperatures in the simulated dataset.
+
+This relationship is an association and should not be
+interpreted as proof that built-up surfaces alone cause
+the observed temperature differences.
+
+\section{Correlation Heatmap}
+
+A correlation matrix measures the strength and direction of
+linear relationships between numerical variables.
+
+\begin{lstlisting}[caption={Creating a Correlation Heatmap}]
+selected_columns = [
+    "air_temperature",
+    "lst",
+    "ndvi",
+    "ndbi",
+    "uhi_intensity"
+]
+
+correlation_matrix = df[
+    selected_columns
+].corr(numeric_only=True)
+
+plt.figure(figsize=(9, 7))
+
+sns.heatmap(
+    correlation_matrix,
+    annot=True,
+    cmap="coolwarm",
+    fmt=".2f",
+    linewidths=0.5
+)
+
+plt.title("Correlation Heatmap")
+plt.tight_layout()
+plt.savefig("figures/correlation_heatmap.png",
+            dpi=300)
+plt.show()
+\end{lstlisting}
+
+\reportfigure{correlation_heatmap.png}
+{Insert the correlation heatmap generated from the selected numerical columns.}
+{Correlation Heatmap of Selected Variables}
+{fig:correlation}
+
+\textbf{Interpretation:}
+
+The heatmap provides a summary of relationships between
+selected numerical variables. Positive values indicate
+positive linear association, negative values indicate
+negative linear association, and values near zero indicate
+a weaker linear relationship.
+
+\section{Land-Cover Comparison}
+
+Average surface temperature can also be compared across
+land-cover categories.
+
+\begin{lstlisting}[caption={Average LST by Land Cover}]
+landcover_summary = df.groupby(
+    "land_cover",
+    observed=False
+)["lst"].mean().sort_values(
+    ascending=False
+)
+
+plt.figure(figsize=(10, 5))
+
+landcover_summary.plot(
+    kind="bar"
+)
+
+plt.title("Average LST by Land Cover")
+plt.xlabel("Land Cover")
+plt.ylabel("Average LST (C)")
+plt.xticks(rotation=35, ha="right")
+plt.tight_layout()
+plt.savefig("figures/landcover_lst.png",
+            dpi=300)
+plt.show()
+\end{lstlisting}
+
+\reportfigure{landcover_lst.png}
+{Insert the average LST by land-cover bar chart.}
+{Average Land Surface Temperature by Land-Cover Category}
+{fig:landcover}
+
+\textbf{Interpretation:}
+
+The bar chart compares average simulated surface temperatures
+between land-cover categories. It helps identify categories
+with relatively higher or lower average LST values.
+
+\importantnote{
+The Python examples use illustrative column names such as
+\texttt{air\_temperature}, \texttt{lst}, \texttt{ndvi},
+\texttt{ndbi}, \texttt{uhi\_intensity}, and
+\texttt{land\_cover}. Before running them, replace these
+names with the exact column names in your CSV file.
+}
+
+% =================================================
+% CHAPTER 8: KEY FINDINGS
+% =================================================
+
+\chapter{Key Findings and Insights}
+
+\section{Summary of Statistical Findings}
+
+The following values are recorded in the current HeatShield
+project analysis documentation.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Important EDA Findings}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Variable / Relationship} & \textbf{Recorded Result}\\
+\hline
+Mean Air Temperature & 34.28$^\circ$C\\
+\hline
+Minimum Air Temperature & 19.35$^\circ$C\\
+\hline
+Maximum Air Temperature & 46.81$^\circ$C\\
+\hline
+Minimum LST & 17.06$^\circ$C\\
+\hline
+Maximum LST & 55.35$^\circ$C\\
+\hline
+NDVI and LST Correlation & -0.307\\
+\hline
+NDBI and LST Correlation & +0.369\\
+\hline
+Maximum Recorded UHI Intensity & +9.80$^\circ$C\\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Temperature Patterns}
+
+The recorded air-temperature values range from
+19.35$^\circ$C to 46.81$^\circ$C, with a mean of
+34.28$^\circ$C.
+
+The recorded LST values range from 17.06$^\circ$C to
+55.35$^\circ$C. This shows that the simulated surface
+temperature variable covers a wider range than the
+air-temperature variable.
+
+\section{Vegetation and Surface Temperature}
+
+The recorded correlation between NDVI and LST is approximately
+-0.307.
+
+This indicates a negative association in the simulated data.
+Locations or observations with higher vegetation-index values
+tend to show lower surface-temperature values.
+
+\section{Built-Up Areas and Surface Temperature}
+
+The recorded correlation between NDBI and LST is approximately
++0.369.
+
+This indicates a positive association in the simulated data.
+Higher built-up index values tend to occur alongside higher
+surface-temperature values.
+
+\section{Urban Heat Island Intensity}
+
+The recorded maximum UHI intensity is approximately
++9.80$^\circ$C.
+
+This value represents the upper end of the simulated UHI
+intensity values documented for the project. It should not
+be treated as a verified temperature difference measured
+in Solapur.
+
+\section{Additional Project Observations}
+
+The project documentation also records the following
+simulation-based observations:
+
+\begin{itemize}
+    \item May mean LST is recorded as approximately
+    48.2$^\circ$C.
+    \item Industrial and commercial zones are documented
+    as having simulated surface temperatures approximately
+    7.5--11.2$^\circ$C higher than urban parks and lake
+    waterbody categories.
+    \item Shade-gap index values above 75 are documented
+    at selected major road junctions in the simulation.
+    \item Modelled intervention cooling values range from
+    approximately 0.5$^\circ$C to 4.05$^\circ$C.
+\end{itemize}
+
+These observations are included as results from the project's
+simulation documentation. They are not independent field
+measurements or proof of real-world intervention outcomes.
+
+\section{Overall Interpretation}
+
+The analysis illustrates how vegetation, built-up characteristics,
+and temperature variables can be explored together.
+
+The negative NDVI--LST association and positive NDBI--LST
+association provide useful examples of relationships that
+can be investigated through EDA.
+
+The results also demonstrate the importance of presenting
+data with clear explanations and identifying whether a
+dataset contains real observations or simulated values.
+
+% =================================================
+% CHAPTER 9: CONCLUSION
+% =================================================
+
+\chapter{Conclusion}
+
+The Exploratory Data Analysis component of HeatShield provided
+a structured approach to understanding the project's
+environmental dataset.
+
+The analysis covered dataset inspection, descriptive
+statistics, missing-value checks, duplicate checks,
+preprocessing, feature engineering, numerical analysis,
+and data visualization using Python.
+
+Pandas was used to inspect and manipulate the dataset,
+while NumPy supported numerical calculations. Matplotlib
+and Seaborn were used to present temperature distributions,
+relationships, and comparisons through graphs.
+
+The recorded analysis showed a mean air temperature of
+34.28$^\circ$C and a maximum air temperature of
+46.81$^\circ$C. It also identified a negative association
+between NDVI and LST and a positive association between
+NDBI and LST in the simulated dataset.
+
+Overall, the project demonstrates how EDA can help identify
+patterns, understand relationships, and prepare data for
+further application development.
+
+Since the dataset is synthetic, the findings are limited
+to academic analysis and simulation. Further work using
+verified real-world environmental data would be necessary
+before drawing conclusions about actual urban heat
+conditions in Solapur.
+
+% =================================================
+% CHAPTER 10: LIMITATIONS AND FUTURE SCOPE
+% =================================================
+
+\chapter{Limitations and Future Scope}
+
+\section{Limitations}
+
+\begin{itemize}
+    \item The dataset is synthetic and does not represent
+    verified field observations.
+    \item The analysis is limited to the variables and
+    records available in the prepared dataset.
+    \item Correlation indicates association, not causation.
+    \item The visualizations depend on the quality and
+    accuracy of the underlying simulation.
+    \item The findings should not be used directly for
+    public policy or environmental decisions.
+\end{itemize}
+
+\section{Future Scope}
+
+\begin{itemize}
+    \item Incorporate verified satellite and weather datasets.
+    \item Compare simulated results with real environmental
+    observations.
+    \item Perform more detailed seasonal and geographical analysis.
+    \item Explore predictive models for temperature patterns.
+    \item Integrate the analysis with the HeatShield web platform.
+    \item Develop interactive dashboards for exploring
+    environmental variables.
+\end{itemize}
+
+% =================================================
+% REFERENCES
+% =================================================
+
+\chapter{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+
+\item HeatShield Project Team, \textit{Heat Shield Master
+Dataset.csv}, synthetic academic dataset prepared for the
+HeatShield project, 2021--2025 simulation period.
+
+\item The Pandas Development Team,
+\textit{Pandas Documentation}.
+Available at: \url{https://pandas.pydata.org/docs/}
+
+\item NumPy Developers,
+\textit{NumPy Documentation}.
+Available at: \url{https://numpy.org/doc/}
+
+\item Matplotlib Development Team,
+\textit{Matplotlib Documentation}.
+Available at: \url{https://matplotlib.org/stable/}
+
+\item Seaborn Development Team,
+\textit{Seaborn Documentation}.
+Available at: \url{https://seaborn.pydata.org/}
+
+\item Python Software Foundation,
+\textit{Python Documentation}.
+Available at: \url{https://docs.python.org/3/}
+
+\item Jupyter Project,
+\textit{Jupyter Documentation}.
+Available at: \url{https://docs.jupyter.org/}
+
+\end{enumerate}
+
+% =================================================
+% APPENDIX
+% =================================================
+
+\appendix
+
+\chapter{Additional Python Code}
+
+\section{Exporting the Cleaned Dataset}
+
+After completing the cleaning and preprocessing steps,
+the resulting dataset can be exported for later use.
+
+\begin{lstlisting}[caption={Exporting Cleaned Data}]
+# Save the cleaned dataset
+df.to_csv(
+    "HeatShield_Cleaned_Dataset.csv",
+    index=False
+)
+
+print("Cleaned dataset exported successfully.")
+\end{lstlisting}
+
+\section{Exporting the Correlation Matrix}
+
+\begin{lstlisting}[caption={Saving Correlation Results}]
+correlation_matrix = df.select_dtypes(
+    include=np.number
+).corr()
+
+correlation_matrix.to_csv(
+    "HeatShield_Correlation_Matrix.csv"
+)
+
+print("Correlation matrix exported.")
+\end{lstlisting}
+
+\section{Final Dataset Validation}
+
+\begin{lstlisting}[caption={Final Validation Checks}]
+print("Final dataset shape:", df.shape)
+
+print("Missing values:",
+      df.isnull().sum().sum())
+
+print("Duplicate rows:",
+      df.duplicated().sum())
+
+print("Data types:")
+print(df.dtypes)
+
+print("Statistical summary:")
+print(df.describe())
+\end{lstlisting}
+
+\chapter{Team Contribution}
+
+\begin{table}[H]
+\centering
+\caption{Project Work Distribution}
+\begin{tabularx}{\textwidth}{|p{3cm}|p{3cm}|X|}
+\hline
+\textbf{Team Member} & \textbf{PRN} & \textbf{Responsibilities}\\
+\hline
+Furqan Bagwan & SCFU425004 &
+Frontend development, user interface implementation,
+and integration of project screens.\\
+\hline
+Aman Shaikh & SCFU425013 &
+Exploratory Data Analysis, data visualization,
+statistical exploration, and interpretation of results.\\
+\hline
+Bhavin Shankur & SCFU425014 &
+Backend development, database design, data management,
+and backend integration.\\
+\hline
+\end{tabularx}
+\end{table}
+
+\vspace{1cm}
+
+\begin{center}
+\textbf{\Large END OF REPORT}\\[0.3cm]
+\textit{HeatShield -- Team TF-141}
+\end{center}
+
+\end{document}
