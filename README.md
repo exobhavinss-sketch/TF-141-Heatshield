@@ -36,7 +36,7 @@ The project combines an **Apple-inspired minimalist scientific design system** w
 - **Security, Privacy & Production Hardening**: PKCE auth flow, strong password enforcement, progressive login cooldowns, 60-minute inactivity timeout, verified-email route & database guards (`/submit-reading`), CSV formula-injection neutralization, strict `script-src 'self'` CSP headers across Netlify/Vercel/Render, and privacy export/purge controls (`SECURITY_AUDIT/`, `SECURITY_AND_PRODUCTION/`).
 - **Cloud Database & Edge Functions**: Supabase PostgreSQL backend with 4 ordered SQL migrations, Row Level Security (RLS), column-level privilege grants, server-side rate-limit triggers, `security_audit_logs`, and Edge Functions (`submit-contact`, `delete-account`).
 - **GIS Mapping Engine**: Interactive Leaflet map rendering 100 synthetic station summaries with metric switching, filters, popups, and OpenStreetMap tiles.
-- **Academic DBMS & EDADV Suites**: Complete SC2110 BCNF/3NF MySQL package (`DBMS Presentation/`) and reproducible Python EDA + inferential statistics pipeline (`edadv/`, `Phase 1 - EDADV Presentation/`).
+- **Academic FSD, DBMS & EDADV Suites**: Detailed frontend report ([`FRONTEND_ARCHITECTURE_REPORT.md`](FRONTEND_ARCHITECTURE_REPORT.md)), FSD slide decks ([`FSD Presentation/`](FSD%20Presentation/), [`Full Stack Development Presentation/`](Full%20Stack%20Development%20Presentation/)), complete SC2110 BCNF/3NF MySQL package (`DBMS Presentation/`), and reproducible Python EDA + inferential statistics pipelines (`edadv/`, [`EDADV Presentation/`](EDADV%20Presentation/) Phases 1 & 2).
 - **High-Throughput Ingestion Pipelines**: Production-grade Node.js streaming parser (`csv-parse`, ~$140,000$ rows/sec validation) and Python batch upsert tools.
 - **Honest Unavailable States**: Research summaries remain available from the bundled validated JSON; failed Supabase/API requests are not presented as live measurements.
 - **Static Hosting & CI**: Netlify (`netlify.toml`), Vercel (`vercel.json`), and Render (`render.yaml`) deployment configurations, plus GitHub Actions CI ([`frontend-ci.yml`](.github/workflows/frontend-ci.yml)).
@@ -69,7 +69,7 @@ The project combines an **Apple-inspired minimalist scientific design system** w
 6. [Design System & UI/UX Architecture](#design-system-and-uiux-architecture)
 7. [Database Design & Supabase Cloud Architecture](#database-design--supabase-cloud-architecture)
 8. [Master Dataset Integration & Ingestion Pipelines](#master-dataset-integration--ingestion-pipelines)
-9. [Phase 1: EDADV Exploratory Data Analysis & Presentation](#phase-1-edadv-exploratory-data-analysis--presentation)
+9. [EDADV Exploratory Data Analysis & Presentation (Phase 1 & Phase 2)](#edadv-exploratory-data-analysis--presentation-phase-1--phase-2)
 10. [Data Visualizations & Analytical Findings](#data-visualizations--analytical-findings)
 11. [Technology Stack](#technology-stack)
 12. [Setup and Local Development Guide](#setup-and-local-development-guide)
@@ -147,6 +147,7 @@ TF-141-Heatshield/
 ├── README.md                                          # Comprehensive project documentation (this file)
 ├── AUDIT_REPORT.md                                    # Initial October 2026 repository audit report
 ├── LATEST_PROJECT_REPORT.md                           # Updated December 2026 integrated project status report
+├── FRONTEND_ARCHITECTURE_REPORT.md                    # Detailed December 2026 frontend architecture & FSD engineering report
 ├── index.html                                         # Single-page application HTML5 entry point (links external /theme-init.js)
 ├── package.json                                       # Project metadata, dependencies, and npm scripts
 ├── postcss.config.js                                  # PostCSS configuration with Tailwind and Autoprefixer
@@ -201,6 +202,12 @@ TF-141-Heatshield/
 │
 ├── Website Design Files/                              # Research wireframes and reference screenshots (Git tracked)
 │
+├── FSD Presentation/                                  # Full Stack Development (FSD-1) PDF presentation deliverable
+│   └── FSD HeatShield Presentation.pdf                # Final FSD-1 slide deck export
+│
+├── Full Stack Development Presentation/               # Full Stack Development editable PowerPoint presentation
+│   └── HeatShield FSD Presentation.pptx               # FSD-1 capstone presentation deck
+│
 ├── DBMS Presentation/                                 # SC2110 DBMS academic package (BCNF schema, 28 SQL queries, PPTX)
 │   ├── schema.sql, data.sql, queries.sql, verification.sql
 │   ├── normalization.md, functional_dependencies.md, data_dictionary.md, viva_preparation.md
@@ -209,17 +216,23 @@ TF-141-Heatshield/
 │   ├── scripts/                                       # Python normalization, validation, MySQL import & PPTX scripts
 │   └── presentation/HeatShield DBMS Presentation.pptx
 │
-├── Phase 1 - EDADV Presentation/                      # EDADV Phase 1 exploratory data analysis & presentation artifacts
-│   ├── EDADV Assignment 3.ipynb                       # Jupyter notebook reproducing EDADV Assignment 3 (Questions 1–25)
-│   ├── EDADV.py                                       # Python script: dataset exploration, cleaning, statistics & EDA insights
-│   ├── heatshield_clean.csv                           # Cleaned dataset exported by EDADV.py
-│   ├── HeatShield_EDADV_Assignment3_Final.csv         # Final processed dataset with derived analytical columns
-│   └── HeatShield - EDADV Presentation.pptx           # Slide deck presenting EDADV findings for academic submission
+├── EDADV Presentation/                                # EDADV Phases 1 & 2 notebooks, processed data & presentation artifacts
+│   ├── Phase 1/                                       # Phase 1 evaluation deck, EDADV.py & cleaned/derived CSVs
+│   │   ├── EDADV.py                                   # Python script: exploration, cleaning, statistics & EDA insights (Q1–Q25)
+│   │   ├── EDADV Assignment 3.ipynb                   # Assignment 3 starter notebook template
+│   │   ├── heatshield_clean.csv                       # Cleaned dataset exported by EDADV.py
+│   │   ├── HeatShield_EDADV_Assignment3_Final.csv     # Final processed dataset with derived analytical columns
+│   │   └── HeatShield - EDADV Presentation.pptx       # Phase 1 EDA project evaluation slide deck
+│   └── Phase 2/                                       # Phase 2 integrated Assignments 1–4 & complete G01 project notebook
+│       ├── G01_notebook.ipynb                         # Integrated HeatShield notebook (Assignments 1–4, commented across 58 code cells)
+│       ├── Assignment -1.ipynb .. Assignment -4.ipynb # Individual assignment notebooks (Python, NumPy, Pandas, Visualization)
+│       ├── heat_shield_clean.csv                      # Cleaned dataset generated by Part 3 (df_clean)
+│       └── heat_stations.txt                          # Station summary file generated by Part 1 file-handling exercise
 │
-├── edadv/                                             # Reproducible EDADV Phases 2–4 analytics, inference & QA suite
-│   ├── audit_dataset.py, run_phase2_eda.py, statistical_inference.py, validate_phase3.py, export_web_summary.py
-│   ├── notebooks/heatshield_eda.ipynb                 # 21-section validated Jupyter notebook
-│   ├── figures/ & figures_phase3/                     # 14 core 300 DPI figures + 2 annotated Phase 3 figures
+├── edadv/                                             # Reproducible EDADV analytics, inference & QA suite
+│   ├── audit_dataset.py, dataset_utils.py, preprocess_dataset.py, run_phase2_eda.py, statistical_inference.py, validate_phase3.py, export_web_summary.py
+│   ├── notebooks/heatshield_eda.ipynb                 # 21-section validated Jupyter notebook (+ HeatShield_Complete_EDA.ipynb)
+│   ├── figures/ & figures_phase3/                     # 23 core 300 DPI figures + 2 annotated Phase 3 figures
 │   ├── outputs/                                       # Descriptive stats, correlations, ANOVA/OLS JSON & CSV exports
 │   └── reports/                                       # EDA, statistical inference, readiness, theme & viva reports
 │
@@ -487,24 +500,33 @@ node scripts/importMasterDataset.js --batch-size 500
 
 ---
 
-## Phase 1: EDADV Exploratory Data Analysis & Presentation
+## EDADV Exploratory Data Analysis & Presentation (Phase 1 & Phase 2)
 
-Phase 1 of the project covers the **Exploratory Data Analysis & Data Visualization (EDADV)** academic track, owned by Aman Shaikh (`SCFU425013`). All Phase 1 artifacts are tracked in [`Phase 1 - EDADV Presentation/`](Phase%201%20-%20EDADV%20Presentation).
+The **Exploratory Data Analysis & Data Visualization (EDADV)** academic deliverables (led analytically by Aman Shaikh, `SCFU425013`) are organized across [`EDADV Presentation/Phase 1/`](EDADV%20Presentation/Phase%201) and [`EDADV Presentation/Phase 2/`](EDADV%20Presentation/Phase%202), alongside the extended script suite in [`edadv/`](edadv/).
 
-### Contents
+### Phase 1 Contents ([`EDADV Presentation/Phase 1/`](EDADV%20Presentation/Phase%201))
 
 | File | Description |
 |---|---|
-| [`EDADV Assignment 3.ipynb`](Phase%201%20-%20EDADV%20Presentation/EDADV%20Assignment%203.ipynb) | Jupyter notebook reproducing the full EDADV Assignment 3 analysis (Questions 1–25). |
-| [`EDADV.py`](Phase%201%20-%20EDADV%20Presentation/EDADV.py) | Standalone Python script performing dataset exploration, data-quality assessment, cleaning, statistical analysis, and EDA insights on the Solapur master dataset. |
-| [`Heat Shield Master Dataset.csv`](Datasets/datasets/Heat%20Shield%20Master%20Dataset.csv) | Raw synthetic master dataset (located in `Datasets/datasets/`) used as input to the EDADV analysis. |
-| [`heatshield_clean.csv`](Phase%201%20-%20EDADV%20Presentation/heatshield_clean.csv) | Cleaned dataset exported by `EDADV.py` after duplicate removal and missing-value imputation. |
-| [`HeatShield_EDADV_Assignment3_Final.csv`](Phase%201%20-%20EDADV%20Presentation/HeatShield_EDADV_Assignment3_Final.csv) | Final processed dataset with derived analytical columns exported by `EDADV.py`. |
-| [`HeatShield - EDADV Presentation.pptx`](Phase%201%20-%20EDADV%20Presentation/HeatShield%20-%20EDADV%20Presentation.pptx) | Slide deck presenting the EDADV findings for the academic submission. |
+| [`EDADV.py`](EDADV%20Presentation/Phase%201/EDADV.py) | Standalone Python script performing dataset exploration, data-quality assessment, cleaning, statistical analysis, and EDA insights (Questions 1–25) on the Solapur master dataset. |
+| [`EDADV Assignment 3.ipynb`](EDADV%20Presentation/Phase%201/EDADV%20Assignment%203.ipynb) | Assignment 3 starter Jupyter notebook template. |
+| [`Heat Shield Master Dataset.csv`](Datasets/datasets/Heat%20Shield%20Master%20Dataset.csv) | Raw synthetic master dataset (`150,000 × 57`) used as input to the EDADV analysis. |
+| [`heatshield_clean.csv`](EDADV%20Presentation/Phase%201/heatshield_clean.csv) | Cleaned dataset exported by `EDADV.py` after standardization and verification. |
+| [`HeatShield_EDADV_Assignment3_Final.csv`](EDADV%20Presentation/Phase%201/HeatShield_EDADV_Assignment3_Final.csv) | Final processed dataset (`61` columns with derived analytical bands) exported by `EDADV.py`. |
+| [`HeatShield - EDADV Presentation.pptx`](EDADV%20Presentation/Phase%201/HeatShield%20-%20EDADV%20Presentation.pptx) | 6-slide Phase-1 EDA evaluation presentation deck. |
+
+### Phase 2 Contents ([`EDADV Presentation/Phase 2/`](EDADV%20Presentation/Phase%202))
+
+| File | Description |
+|---|---|
+| [`G01_notebook.ipynb`](EDADV%20Presentation/Phase%202/G01_notebook.ipynb) | Integrated 164-cell project notebook unifying **Assignments 1–4** on `Heat Shield Master Dataset.csv` (Core Python, NumPy numerical EDA, Pandas quality/cleaning/confounding analysis, and Matplotlib/Seaborn visualizations), with `#` comments above every code block across all 58 code cells and preserved outputs. |
+| [`Assignment -1.ipynb`](EDADV%20Presentation/Phase%202/Assignment%20-1.ipynb) – [`Assignment -4.ipynb`](EDADV%20Presentation/Phase%202/Assignment%20-4.ipynb) | Individual reference assignment notebooks covering Python fundamentals, NumPy, Pandas EDA, and visualization. |
+| [`heat_shield_clean.csv`](EDADV%20Presentation/Phase%202/heat_shield_clean.csv) | Cleaned CSV output generated by Part 3 of `G01_notebook.ipynb` (`cooling_infrastructure_type` structural nulls labeled `"None"`). |
+| [`heat_stations.txt`](EDADV%20Presentation/Phase%202/heat_stations.txt) | Station summary record file written and read back by Part 1 file-handling code. |
 
 ### Analysis Scope
 
-`EDADV.py` implements 25 questions across seven sections:
+`EDADV.py` and Part 3 of `G01_notebook.ipynb` cover 25 questions across seven sections (while `G01_notebook.ipynb` also integrates Core Python, NumPy, and Matplotlib/Seaborn visualization workflows):
 
 - **Section A — Dataset Exploration**: shape, columns, data types, descriptive statistics, random sampling.
 - **Section B — Data Quality Assessment**: missing-value counts, categorical consistency, duplicate detection.
@@ -570,7 +592,7 @@ The platform leverages modern, industry-standard technologies across every tier:
 ### Data Engineering, Analytics & Ingestion
 - **Node.js 20+ / 24.x & `csv-parse`** — Streaming, memory-efficient batch CSV importer with upserting and dry-run validation.
 - **Python 3.9+ (Pandas, NumPy, SciPy)** — Simulation data generation, data cleaning, validation audits, ANOVA/OLS inferential testing (`edadv/statistical_inference.py`), and mathematical QA.
-- **Matplotlib & Seaborn** — Generation of 10 figures in `Datasets/charts/` and 14 core figures (+ 2 Phase 3 annotated figures) in `edadv/figures/`.
+- **Matplotlib & Seaborn** — Generation of 10 figures in `Datasets/charts/` and 23 core figures (+ 2 Phase 3 annotated figures) in `edadv/figures/`, alongside inline visualizations in `EDADV Presentation/Phase 2/G01_notebook.ipynb`.
 - **SQL (PostgreSQL & MySQL)** — Third Normal Form (3NF) and BCNF relational schemas, spatial indexing, and benchmark queries.
 
 ### Deployment, Hosting & CI
@@ -751,8 +773,8 @@ The repository includes a [`render.yaml`](render.yaml) blueprint:
 - [x] Interactive System Architecture (`/system-architecture` via Framer Motion) and 3D Research Archive Shelf (`/methodology` via Three.js) added across all 16 route entries (15 unique views).
 - [x] Frontend UI refinement completed: Hero CTAs (`Home.jsx`), `HoverTransition` Team Cards (`Team.jsx`), `MagneticNav` dock links (`Navbar.jsx`), and selective `@componentry/text-repel` typography (`TextRepel.jsx`) with reduced-motion and touch fallbacks.
 - [x] Complete Supabase PKCE authentication, privacy controls (`export_my_account_data`, `purge_my_account_data`, `delete-account` Edge Function), database security migration (`20261201000001_security_hardening.sql`), and strict CSP/security headers completed ([`SECURITY_AND_PRODUCTION/`](SECURITY_AND_PRODUCTION/)).
-- [x] EDADV inferential statistics & remediation (`edadv/`), Phase 1 EDADV presentation, and SC2110 DBMS presentation package (`DBMS Presentation/`) finalized.
-- [x] Team leadership formally assigned (`Bhavin Shankur` — Team Leader & Project Lead) and documented in [`LATEST_PROJECT_REPORT.md`](LATEST_PROJECT_REPORT.md).
+- [x] EDADV inferential statistics & remediation (`edadv/`), EDADV Phases 1 & 2 (`EDADV Presentation/`, including commented `G01_notebook.ipynb`), FSD decks (`FSD Presentation/`, `Full Stack Development Presentation/`), and SC2110 DBMS presentation package (`DBMS Presentation/`) finalized.
+- [x] Team leadership (`Bhavin Shankur` — Team Leader & Project Lead) and detailed technical documentation documented in [`LATEST_PROJECT_REPORT.md`](LATEST_PROJECT_REPORT.md) and [`FRONTEND_ARCHITECTURE_REPORT.md`](FRONTEND_ARCHITECTURE_REPORT.md).
 
 ### Phase 4: Future Enhancements (Planned / Subsequent Milestones)
 - [ ] Dedicated Python Flask/FastAPI microclimate analytics microservice.
