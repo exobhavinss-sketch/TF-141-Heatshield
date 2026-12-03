@@ -1,0 +1,6 @@
+SOL-LOC-001,Residential,34.1
+SOL-LOC-003,Residential,34.5
+SOL-LOC-025,Commercial,35.0
+SOL-LOC-055,Industrial,35.2
+SOL-LOC-076,Park,32.9
+SOL-LOC-096,Waterbody,32.6
