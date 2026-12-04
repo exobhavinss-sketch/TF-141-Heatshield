@@ -69,7 +69,7 @@ export const teamMembers = [
     accentDark: '#10b981',
     image: '/images/team/furqan.jpeg',
     imageAlt: 'Portrait of Furqan Bagwan, Frontend Developer of HeatShield',
-    imagePosition: 'object-[50%_20%]',
+    imagePosition: 'object-[50%_20%] md:object-[50%_25%]',
     contributions: [
       'Developed the frontend interface of the HeatShield platform.',
       'Worked on user interface implementation and visual design integration.',
@@ -94,7 +94,7 @@ export const teamMembers = [
     accentDark: '#f97316',
     image: '/images/team/aman.png',
     imageAlt: 'Portrait of Aman Shaikh, EDA and Data Visualization Lead of HeatShield',
-    imagePosition: 'object-[50%_18%]',
+    imagePosition: 'object-[50%_18%] md:object-[50%_28%]',
     contributions: [
       'Performed Exploratory Data Analysis on the HeatShield master dataset.',
       'Executed data exploration, outlier screening, and statistical analysis.',

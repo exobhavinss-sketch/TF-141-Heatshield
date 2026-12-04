@@ -193,7 +193,7 @@ export default function TeamMemberCard({ member, featured = false }) {
   const defaultView = (
     <div className="relative flex h-full min-w-0 flex-col overflow-hidden">
       {/* Primary Visual: Portrait */}
-      <div className="relative h-[240px] w-full shrink-0 overflow-hidden bg-[#f5f5f7] dark:bg-[#22252b] sm:h-[260px]">
+      <div className="relative h-[240px] w-full shrink-0 overflow-hidden bg-[#f5f5f7] dark:bg-[#22252b] sm:h-[260px] md:h-[300px] lg:h-[340px]">
         <MemberPortrait member={member} />
         <div
           aria-hidden="true"
