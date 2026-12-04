@@ -42,6 +42,9 @@ export const teamMembers = [
       'Leading the development of HeatShield, coordinating project architecture and implementation while overseeing backend engineering, database design, system integration, and technical execution.',
     accentLight: '#0071e3',
     accentDark: '#2997ff',
+    image: '/images/team/bhavin.png',
+    imageAlt: 'Portrait of Bhavin Shankur, Team Leader and Project Lead of HeatShield',
+    imagePosition: 'object-[50%_18%]',
     contributions: [
       'Project leadership, technical planning, and team coordination across all modules.',
       'Designed the 3NF relational database architecture and Supabase PostgreSQL schema.',
@@ -64,6 +67,9 @@ export const teamMembers = [
       'Building the HeatShield web interface, visual design integration, interactive GIS views, and responsive frontend components.',
     accentLight: '#059669',
     accentDark: '#10b981',
+    image: '/images/team/furqan.jpeg',
+    imageAlt: 'Portrait of Furqan Bagwan, Frontend Developer of HeatShield',
+    imagePosition: 'object-[50%_20%]',
     contributions: [
       'Developed the frontend interface of the HeatShield platform.',
       'Worked on user interface implementation and visual design integration.',
@@ -86,6 +92,9 @@ export const teamMembers = [
       'Conducting data exploration, statistical analysis, visualization, and analytical findings across the Solapur microclimate dataset.',
     accentLight: '#ea580c',
     accentDark: '#f97316',
+    image: '/images/team/aman.png',
+    imageAlt: 'Portrait of Aman Shaikh, EDA and Data Visualization Lead of HeatShield',
+    imagePosition: 'object-[50%_18%]',
     contributions: [
       'Performed Exploratory Data Analysis on the HeatShield master dataset.',
       'Executed data exploration, outlier screening, and statistical analysis.',
