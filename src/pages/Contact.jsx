@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { supabase, isSupabaseConfigured } from '../services/supabaseClient';
 import { sanitizeDatabaseError } from '../utils/authErrors';
+import ConnectWithMe from '../components/branding/ConnectWithMe';
 
 export default function Contact() {
   const { user, profile } = useAuth();
@@ -252,6 +253,8 @@ export default function Contact() {
           )}
 
         </div>
+
+        <ConnectWithMe />
 
       </div>
     </div>

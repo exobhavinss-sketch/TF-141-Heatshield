@@ -57,6 +57,18 @@ The project combines an **Apple-inspired minimalist scientific design system** w
 | <img src="public/images/team/furqan.jpeg" alt="Furqan Bagwan — Frontend Developer" width="84" /> | **Furqan Bagwan** | `SCFU425004` | **Team Member**<br/>Frontend Development (FSD-1) | React 18 SPA architecture, Apple-inspired design tokens, component engineering, Leaflet GIS mapping integration, responsive navigation, authentication views, and frontend functionality. |
 | <img src="public/images/team/aman.png" alt="Aman Shaikh — EDA and Data Visualization" width="84" /> | **Aman Shaikh** | `SCFU425013` | **Team Member**<br/>Exploratory Data Analysis & Visualization (EDADV) | Statistical profiling, null-audit, thermal distributions, correlation matrices ($r = -0.31$ for NDVI, $r = +0.37$ for NDBI), diurnal curve modeling, and publication-quality analytical figures (300 DPI). |
 
+### Connect With Me — Project Lead
+
+*Let's connect, collaborate, and build something meaningful.*
+
+- **Name:** Bhavin Shankur · **Roll Number / PRN:** `SCFU425014`
+- **GitHub:** [github.com/exobhavinss-sketch](https://github.com/exobhavinss-sketch)
+- **LinkedIn:** [linkedin.com/in/bhavin-shankur-8421a0371](https://www.linkedin.com/in/bhavin-shankur-8421a0371/)
+- **Personal Portfolio:** [personal-portfolio-wvio.vercel.app](https://personal-portfolio-wvio.vercel.app/)
+- **Developer Portfolio:** [developerportfolio-theta.vercel.app](https://developerportfolio-theta.vercel.app/)
+- **Email:** [bhavinshankur.tech@yahoo.com](mailto:bhavinshankur.tech@yahoo.com)
+- **Phone:** [+91 9579111964](tel:+919579111964)
+
 ---
 
 ## Table of Contents
@@ -270,7 +282,7 @@ TF-141-Heatshield/
 │   ├── components/                                    # Modular UI component library
 │   │   ├── auth/                                      # ProtectedRoute guard (supports requireVerifiedEmail)
 │   │   ├── layout/                                    # Navbar, MagneticNav, Sidebar (mobile drawer), PageLayout (#main-content skip link)
-│   │   ├── branding/                                  # ProjectFooter (TextRepel signature), ProjectBanner, ProjectLogo, IndianFlag, TeamSection
+│   │   ├── branding/                                  # ProjectFooter (TextRepel signature), ConnectWithMe, ProjectBanner, ProjectLogo, IndianFlag, TeamSection
 │   │   ├── common/                                    # StatCard, ThemeToggle, ErrorBoundary, Loading/Empty/Error states
 │   │   ├── ui/                                        # TextRepel (@componentry/text-repel JSX port with reduced-motion & pointer gating)
 │   │   ├── edadv/                                     # EDADVResearchSection embedded statistical charts & tables

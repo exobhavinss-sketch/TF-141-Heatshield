@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import IndianFlag from './IndianFlag';
 import TextRepel from '../ui/TextRepel';
+import { ConnectIconStrip } from './ConnectWithMe';
 
 export default function ProjectFooter({ className = '' }) {
   return (
@@ -123,6 +124,7 @@ export default function ProjectFooter({ className = '' }) {
               <p className="pt-1.5 text-[11px] text-[#86868b] dark:text-[#7a7f8d]">
                 Bhavin Shankur • Furqan Bagwan • Aman Shaikh
               </p>
+              <ConnectIconStrip className="pt-2" />
             </div>
           </div>
         </div>
