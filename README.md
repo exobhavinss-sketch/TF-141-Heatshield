@@ -36,7 +36,7 @@ The project combines an **Apple-inspired minimalist scientific design system** w
 - **Security, Privacy & Production Hardening**: PKCE auth flow, strong password enforcement, progressive login cooldowns, 60-minute inactivity timeout, verified-email route & database guards (`/submit-reading`), CSV formula-injection neutralization, strict `script-src 'self'` CSP headers across Netlify/Vercel/Render, and privacy export/purge controls (`SECURITY_AUDIT/`, `SECURITY_AND_PRODUCTION/`).
 - **Cloud Database & Edge Functions**: Supabase PostgreSQL backend with 4 ordered SQL migrations, Row Level Security (RLS), column-level privilege grants, server-side rate-limit triggers, `security_audit_logs`, and Edge Functions (`submit-contact`, `delete-account`).
 - **GIS Mapping Engine**: Interactive Leaflet map rendering 100 synthetic station summaries with metric switching, filters, popups, and OpenStreetMap tiles.
-- **Academic FSD, DBMS & EDADV Suites**: Detailed frontend report ([`FRONTEND_ARCHITECTURE_REPORT.md`](FRONTEND_ARCHITECTURE_REPORT.md)), FSD slide decks ([`FSD Presentation/`](FSD%20Presentation/), [`Full Stack Development Presentation/`](Full%20Stack%20Development%20Presentation/)), complete SC2110 BCNF/3NF MySQL package (`DBMS Presentation/`), and reproducible Python EDA + inferential statistics pipelines (`edadv/`, [`EDADV Presentation/`](EDADV%20Presentation/) Phases 1 & 2).
+- **Academic FSD, DBMS & EDADV Suites**: Detailed frontend report ([`FRONTEND_ARCHITECTURE_REPORT.md`](docs/reports/FRONTEND_ARCHITECTURE_REPORT.md)), FSD slide decks ([`FSD Presentation/`](FSD%20Presentation/), [`Full Stack Development Presentation/`](Full%20Stack%20Development%20Presentation/)), complete SC2110 BCNF/3NF MySQL package (`DBMS Presentation/`), and reproducible Python EDA + inferential statistics pipelines (`edadv/`, [`EDADV Presentation/`](EDADV%20Presentation/) Phases 1 & 2).
 - **High-Throughput Ingestion Pipelines**: Production-grade Node.js streaming parser (`csv-parse`, ~$140,000$ rows/sec validation) and Python batch upsert tools.
 - **Honest Unavailable States**: Research summaries remain available from the bundled validated JSON; failed Supabase/API requests are not presented as live measurements.
 - **Static Hosting & CI**: Netlify (`netlify.toml`), Vercel (`vercel.json`), and Render (`render.yaml`) deployment configurations, plus GitHub Actions CI ([`frontend-ci.yml`](.github/workflows/frontend-ci.yml)).
@@ -145,9 +145,6 @@ flowchart TD
 ```
 TF-141-Heatshield/
 ├── README.md                                          # Comprehensive project documentation (this file)
-├── AUDIT_REPORT.md                                    # Initial October 2026 repository audit report
-├── LATEST_PROJECT_REPORT.md                           # Updated December 2026 integrated project status report
-├── FRONTEND_ARCHITECTURE_REPORT.md                    # Detailed December 2026 frontend architecture & FSD engineering report
 ├── index.html                                         # Single-page application HTML5 entry point (links external /theme-init.js)
 ├── package.json                                       # Project metadata, dependencies, and npm scripts
 ├── postcss.config.js                                  # PostCSS configuration with Tailwind and Autoprefixer
@@ -174,6 +171,11 @@ TF-141-Heatshield/
 │   ├── MASTER_DATASET_IMPORT_GUIDE.md                 # 150k dataset schema mapping and batch import guide
 │   ├── RENDER_DEPLOYMENT.md                           # Render deployment instructions
 │   ├── SUPABASE_SETUP.md                              # Supabase setup guide
+│   ├── reports/                                       # Project status, audit, architecture & role planning reports
+│   │   ├── AUDIT_REPORT.md                            # Initial October 2026 repository audit report
+│   │   ├── LATEST_PROJECT_REPORT.md                   # Updated December 2026 integrated project status report
+│   │   ├── FRONTEND_ARCHITECTURE_REPORT.md            # Detailed December 2026 frontend architecture & FSD engineering report
+│   │   └── TF-141_Project_Work.txt                    # Team TF-141 role distribution & EDA planning notes
 │   └── design-research/
 │       └── apple-inspired-design-system.md            # Apple website design system reverse-engineering report
 │
@@ -779,7 +781,7 @@ The repository includes a [`render.yaml`](render.yaml) blueprint:
 - [x] Frontend UI refinement completed: Hero CTAs (`Home.jsx`), portrait-integrated `HoverTransition` Team Cards (`Team.jsx`, `public/images/team/`), `MagneticNav` dock links (`Navbar.jsx`), and selective `@componentry/text-repel` typography (`TextRepel.jsx`) with reduced-motion and touch fallbacks.
 - [x] Complete Supabase PKCE authentication, privacy controls (`export_my_account_data`, `purge_my_account_data`, `delete-account` Edge Function), database security migration (`20261201000001_security_hardening.sql`), and strict CSP/security headers completed ([`SECURITY_AND_PRODUCTION/`](SECURITY_AND_PRODUCTION/)).
 - [x] EDADV inferential statistics & remediation (`edadv/`), EDADV Phases 1 & 2 (`EDADV Presentation/`, including commented `G01_notebook.ipynb`), FSD decks (`FSD Presentation/`, `Full Stack Development Presentation/`), SC2110 DBMS package (`DBMS Presentation/`, including `testing.sql` CRUD suite & `DBMS_VIVA_PREPARATION/`), and final submission bundles (`FSD Submission/`, `EDADV Submission/`) finalized.
-- [x] Team leadership (`Bhavin Shankur` — Team Leader & Project Lead) and detailed technical documentation documented in [`LATEST_PROJECT_REPORT.md`](LATEST_PROJECT_REPORT.md) and [`FRONTEND_ARCHITECTURE_REPORT.md`](FRONTEND_ARCHITECTURE_REPORT.md).
+- [x] Team leadership (`Bhavin Shankur` — Team Leader & Project Lead) and detailed technical documentation documented in [`LATEST_PROJECT_REPORT.md`](docs/reports/LATEST_PROJECT_REPORT.md) and [`FRONTEND_ARCHITECTURE_REPORT.md`](docs/reports/FRONTEND_ARCHITECTURE_REPORT.md).
 
 ### Phase 4: Future Enhancements (Planned / Subsequent Milestones)
 - [ ] Dedicated Python Flask/FastAPI microclimate analytics microservice.
