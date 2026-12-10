@@ -161,7 +161,8 @@ TF-141-Heatshield/
 │
 ├── public/                                            # Static public assets copied verbatim into dist/
 │   ├── _redirects                                     # Netlify SPA fallback rule
-│   └── theme-init.js                                  # CSP-safe external anti-flash theme initialization script
+│   ├── theme-init.js                                  # CSP-safe external anti-flash theme initialization script
+│   └── images/team/                                   # Team TF-141 studio portraits (bhavin.png, furqan.jpeg, aman.png)
 │
 ├── .github/workflows/
 │   └── frontend-ci.yml                                # GitHub Actions CI running npm ci & npm run build
@@ -208,13 +209,17 @@ TF-141-Heatshield/
 ├── Full Stack Development Presentation/               # Full Stack Development editable PowerPoint presentation
 │   └── HeatShield FSD Presentation.pptx               # FSD-1 capstone presentation deck
 │
-├── DBMS Presentation/                                 # SC2110 DBMS academic package (BCNF schema, 28 SQL queries, PPTX)
-│   ├── schema.sql, data.sql, queries.sql, verification.sql
+├── DBMS Presentation/                                 # SC2110 DBMS academic package (BCNF schema, 28 SQL queries, CRUD tests, PPTX)
+│   ├── schema.sql, data.sql, queries.sql, testing.sql, verification.sql
 │   ├── normalization.md, functional_dependencies.md, data_dictionary.md, viva_preparation.md
 │   ├── dataset/                                       # 6 BCNF-normalized CSV tables (locations, land_cover, weather, surface, assessments, interventions)
 │   ├── diagrams/                                      # ER & relational schema diagrams (.mmd, .png, .pdf)
 │   ├── scripts/                                       # Python normalization, validation, MySQL import & PPTX scripts
 │   └── presentation/HeatShield DBMS Presentation.pptx
+│
+├── DBMS_VIVA_PREPARATION/                             # DBMS viva guides, ER reference, normalization notes & SQL question bank
+├── FSD Submission/                                    # Final FSD-1 submission report (SCFU425014_HeatShield.docx / .pdf)
+├── EDADV Submission/                                  # Final EDADV submission bundle (G01_report.pdf, G01_ppt.pptx, G01_notebook.ipynb)
 │
 ├── EDADV Presentation/                                # EDADV Phases 1 & 2 notebooks, processed data & presentation artifacts
 │   ├── Phase 1/                                       # Phase 1 evaluation deck, EDADV.py & cleaned/derived CSVs
@@ -771,9 +776,9 @@ The repository includes a [`render.yaml`](render.yaml) blueprint:
 - [x] Apple-inspired minimalist scientific design system reverse-engineered and documented.
 - [x] Unified Light, Dark, and System theme tokens implemented (`ThemeContext.jsx`, `ThemeToggle.jsx`, CSP-safe `/theme-init.js`).
 - [x] Interactive System Architecture (`/system-architecture` via Framer Motion) and 3D Research Archive Shelf (`/methodology` via Three.js) added across all 16 route entries (15 unique views).
-- [x] Frontend UI refinement completed: Hero CTAs (`Home.jsx`), `HoverTransition` Team Cards (`Team.jsx`), `MagneticNav` dock links (`Navbar.jsx`), and selective `@componentry/text-repel` typography (`TextRepel.jsx`) with reduced-motion and touch fallbacks.
+- [x] Frontend UI refinement completed: Hero CTAs (`Home.jsx`), portrait-integrated `HoverTransition` Team Cards (`Team.jsx`, `public/images/team/`), `MagneticNav` dock links (`Navbar.jsx`), and selective `@componentry/text-repel` typography (`TextRepel.jsx`) with reduced-motion and touch fallbacks.
 - [x] Complete Supabase PKCE authentication, privacy controls (`export_my_account_data`, `purge_my_account_data`, `delete-account` Edge Function), database security migration (`20261201000001_security_hardening.sql`), and strict CSP/security headers completed ([`SECURITY_AND_PRODUCTION/`](SECURITY_AND_PRODUCTION/)).
-- [x] EDADV inferential statistics & remediation (`edadv/`), EDADV Phases 1 & 2 (`EDADV Presentation/`, including commented `G01_notebook.ipynb`), FSD decks (`FSD Presentation/`, `Full Stack Development Presentation/`), and SC2110 DBMS presentation package (`DBMS Presentation/`) finalized.
+- [x] EDADV inferential statistics & remediation (`edadv/`), EDADV Phases 1 & 2 (`EDADV Presentation/`, including commented `G01_notebook.ipynb`), FSD decks (`FSD Presentation/`, `Full Stack Development Presentation/`), SC2110 DBMS package (`DBMS Presentation/`, including `testing.sql` CRUD suite & `DBMS_VIVA_PREPARATION/`), and final submission bundles (`FSD Submission/`, `EDADV Submission/`) finalized.
 - [x] Team leadership (`Bhavin Shankur` — Team Leader & Project Lead) and detailed technical documentation documented in [`LATEST_PROJECT_REPORT.md`](LATEST_PROJECT_REPORT.md) and [`FRONTEND_ARCHITECTURE_REPORT.md`](FRONTEND_ARCHITECTURE_REPORT.md).
 
 ### Phase 4: Future Enhancements (Planned / Subsequent Milestones)
